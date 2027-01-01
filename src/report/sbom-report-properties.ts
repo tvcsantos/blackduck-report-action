@@ -1,5 +1,5 @@
-import { ReportProperties } from './report-properties'
-import { SbomReportFormat, SbomReportType } from '../input/inputs'
+import { ReportProperties } from './report-properties.js'
+import { SbomReportFormat, SbomReportType } from '../input/inputs.js'
 
 export interface SbomReportProperties extends ReportProperties {
   readonly type: SbomReportType

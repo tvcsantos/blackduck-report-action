@@ -1,18 +1,19 @@
 import fs from 'fs'
 import fsp from 'fs/promises'
 import { Readable } from 'stream'
+import { pipeline } from 'stream/promises'
 import * as core from '@actions/core'
-import { retrySuccessWithExponentialBackoff } from '../utils/utils'
-import { BlackDuckClient } from '../blackduck/black-duck-client'
-import { ReportGenerator } from './report-generator'
-import { ProjectVersion, Report } from '../model/blackduck'
-import { getReportDownloadLink } from './utils'
-import { ReportProperties } from './report-properties'
-import { ReportMetadata } from './report-metadata'
+import { retrySuccessWithExponentialBackoff } from '../utils/utils.js'
+import { BlackDuckClient } from '../blackduck/black-duck-client.js'
+import { ReportGenerator } from './report-generator.js'
+import { ProjectVersion, Report } from '../model/blackduck.js'
+import { getReportDownloadLink } from './utils.js'
+import { ReportProperties } from './report-properties.js'
+import { ReportMetadata } from './report-metadata.js'
 
-export class DefaultReportGenerator<T extends ReportProperties>
-  implements ReportGenerator<T>
-{
+export class DefaultReportGenerator<
+  T extends ReportProperties
+> implements ReportGenerator<T> {
   // Define constants for retry settings
   private static MAX_RETRIES = 10 // Maximum number of retries
   private static INITIAL_DELAY_MS = 1000 // Initial delay in milliseconds
@@ -89,7 +90,7 @@ export class DefaultReportGenerator<T extends ReportProperties>
       DefaultReportGenerator.INITIAL_DELAY_MS,
       DefaultReportGenerator.MAX_CUMULATIVE_DELAY_MS,
       DefaultReportGenerator.MAX_RETRIES,
-      result => result?.status === 'IN_PROGRESS'
+      (result) => result?.status === 'IN_PROGRESS'
     )
     if (!report || report.status !== 'COMPLETED') {
       throw Error('Unable to get a COMPLETED report.')
@@ -149,24 +150,12 @@ export class DefaultReportGenerator<T extends ReportProperties>
 
     await fsp.mkdir(outputDirectory, { recursive: true })
 
-    const fileStream = fs.createWriteStream(
-      `${outputDirectory}/${savedFileName}`
+    // Wait until the file is fully written, not just until the response is read
+    await pipeline(
+      response.data as Readable,
+      fs.createWriteStream(`${outputDirectory}/${savedFileName}`)
     )
-
-    await new Promise<void>((resolve, reject) => {
-      const stream = response.data as Readable
-      stream.pipe(fileStream)
-
-      stream.on('end', () => {
-        core.debug(`File "${fileName}" downloaded and saved.`)
-        resolve()
-      })
-
-      stream.on('error', err => {
-        console.debug('Error downloading file:', err)
-        reject(err)
-      })
-    })
+    core.debug(`File "${savedFileName}" downloaded and saved.`)
 
     return `${outputDirectory}/${savedFileName}`
   }

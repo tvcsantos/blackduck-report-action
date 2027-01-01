@@ -1,9 +1,9 @@
-import { Report } from '../model/blackduck'
+import { Report } from '../model/blackduck.js'
 
 export function getReportDownloadLinkOrUndefined(
   report: Report
 ): string | undefined {
-  return report._meta.links?.find(link => link.rel === 'download')?.href
+  return report._meta.links?.find((link) => link.rel === 'download')?.href
 }
 
 export function getReportDownloadLink(report: Report): string {

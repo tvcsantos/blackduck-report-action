@@ -1,4 +1,4 @@
-import { SbomReportFormat, SbomReportType } from '../input/inputs'
+import { SbomReportFormat, SbomReportType } from '../input/inputs.js'
 
 export type SbomReportPayload = {
   reportFormat: SbomReportFormat

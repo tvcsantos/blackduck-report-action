@@ -1,4 +1,4 @@
-import { LicenseReportFormat } from '../input/inputs'
+import { LicenseReportFormat } from '../input/inputs.js'
 
 export type LicenseReportPayload = {
   reportFormat: LicenseReportFormat

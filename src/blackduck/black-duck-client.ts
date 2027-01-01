@@ -4,8 +4,8 @@ import axios, {
   AxiosRequestConfig,
   InternalAxiosRequestConfig
 } from 'axios'
-import { AuthenticationToken } from '../model/authentication-token'
-import { Meta, Page, Resource } from '../model/blackduck'
+import { AuthenticationToken } from '../model/authentication-token.js'
+import { Meta, Page, Resource } from '../model/blackduck.js'
 
 // ℹ️ This code is adapted from hub-rest-api-python project
 // and ported to TypeScript.
@@ -31,11 +31,10 @@ export class BlackDuckClient {
     private readonly token: string
   ) {
     // Create an Axios instance with a request interceptor
-    // eslint-disable-next-line import/no-named-as-default-member
     this.clientInstance = axios.create({
       baseURL: basePath
     })
-    this.clientInstance.interceptors.request.use(async config =>
+    this.clientInstance.interceptors.request.use(async (config) =>
       this.authenticationHook(config)
     )
   }
@@ -64,7 +63,6 @@ export class BlackDuckClient {
     } else {
       core.debug('Access Token Ok.')
     }
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     return Promise.resolve(currentToken!.bearerToken)
   }
 

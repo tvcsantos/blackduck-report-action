@@ -1,12 +1,12 @@
-import { Inputs, SbomReportType } from '../input/inputs'
-import { ReportGeneratorFactory } from '../report/report-generator-factory'
-import { BlackDuckClient } from '../blackduck/black-duck-client'
-import { BlackDuckEnhancedClient } from '../blackduck/black-duck-enhanced-client'
-import { ProjectProperties } from '../model/project-properties'
-import { ReportProperties } from '../report/report-properties'
-import { Outputs } from '../output/outputs'
-import { SbomReportProperties } from '../report/sbom-report-properties'
-import { LicenseReportProperties } from '../report/license-report-properties'
+import { Inputs, SbomReportType } from '../input/inputs.js'
+import { ReportGeneratorFactory } from '../report/report-generator-factory.js'
+import { BlackDuckClient } from '../blackduck/black-duck-client.js'
+import { BlackDuckEnhancedClient } from '../blackduck/black-duck-enhanced-client.js'
+import { ProjectProperties } from '../model/project-properties.js'
+import { ReportProperties } from '../report/report-properties.js'
+import { Outputs } from '../output/outputs.js'
+import { SbomReportProperties } from '../report/sbom-report-properties.js'
+import { LicenseReportProperties } from '../report/license-report-properties.js'
 
 export class ActionOrchestrator {
   private inputs!: Inputs

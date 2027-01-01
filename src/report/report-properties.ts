@@ -1,4 +1,4 @@
-import { ReportFormat, ReportType } from '../input/inputs'
+import { ReportFormat, ReportType } from '../input/inputs.js'
 
 export interface ReportProperties {
   readonly type: ReportType

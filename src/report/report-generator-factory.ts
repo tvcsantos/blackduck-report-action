@@ -1,13 +1,17 @@
-import { LicenseReportType, ReportType, SbomReportType } from '../input/inputs'
-import { BlackDuckClient } from '../blackduck/black-duck-client'
-import { ReportGenerator } from './report-generator'
-import { ReportProperties } from './report-properties'
-import { DefaultReportGenerator } from './default-report-generator'
+import {
+  LicenseReportType,
+  ReportType,
+  SbomReportType
+} from '../input/inputs.js'
+import { BlackDuckClient } from '../blackduck/black-duck-client.js'
+import { ReportGenerator } from './report-generator.js'
+import { ReportProperties } from './report-properties.js'
+import { DefaultReportGenerator } from './default-report-generator.js'
 import {
   LICENSE_REPORT_METADATA_PROVIDER,
   SBOM_REPORT_METADATA_PROVIDER
-} from './report-metadata-provider'
-import { ReportMetadata } from './report-metadata'
+} from './report-metadata-provider.js'
+import { ReportMetadata } from './report-metadata.js'
 
 export class ReportGeneratorFactory {
   private constructor() {}

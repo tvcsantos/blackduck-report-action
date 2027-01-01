@@ -1,11 +1,11 @@
-import { SbomReportProperties } from './sbom-report-properties'
-import { ReportMetadata } from './report-metadata'
-import { SbomReportPayload } from './sbom-report-payload'
-import { LicenseReportProperties } from './license-report-properties'
-import { LicenseReportPayload } from './license-report-payload'
-import { BlackDuckClient } from '../blackduck/black-duck-client'
-import { SbomTemplate } from '../model/blackduck'
-import { asyncIteratorFirstOrUndefined } from '../utils/utils'
+import { SbomReportProperties } from './sbom-report-properties.js'
+import { ReportMetadata } from './report-metadata.js'
+import { SbomReportPayload } from './sbom-report-payload.js'
+import { LicenseReportProperties } from './license-report-properties.js'
+import { LicenseReportPayload } from './license-report-payload.js'
+import { BlackDuckClient } from '../blackduck/black-duck-client.js'
+import { SbomTemplate } from '../model/blackduck.js'
+import { asyncIteratorFirstOrUndefined } from '../utils/utils.js'
 
 const TEMPLATES_URL = 'sbom-templates'
 
@@ -20,7 +20,7 @@ export const SBOM_REPORT_METADATA_PROVIDER = async (
     const templates = blackDuckClient.getItemsByUrl<SbomTemplate>(templatesUrl)
     const template = await asyncIteratorFirstOrUndefined(
       templates,
-      x => x.name === reportProperties.template
+      (x) => x.name === reportProperties.template
     )
     if (!template) {
       throw new Error(`Template ${reportProperties.template} not found.`)

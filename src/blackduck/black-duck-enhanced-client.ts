@@ -1,9 +1,9 @@
-import { BlackDuckClient } from './black-duck-client'
-import { asyncIteratorFirstOrUndefined } from '../utils/utils'
-import { ReportGeneratorFactory } from '../report/report-generator-factory'
-import { ProjectProperties } from '../model/project-properties'
-import { ReportProperties } from '../report/report-properties'
-import { MetaResource, Project, ProjectVersion } from '../model/blackduck'
+import { BlackDuckClient } from './black-duck-client.js'
+import { asyncIteratorFirstOrUndefined } from '../utils/utils.js'
+import { ReportGeneratorFactory } from '../report/report-generator-factory.js'
+import { ProjectProperties } from '../model/project-properties.js'
+import { ReportProperties } from '../report/report-properties.js'
+import { Project, ProjectVersion } from '../model/blackduck.js'
 
 export class BlackDuckEnhancedClient {
   private static ITEMS_DEFAULT_PAGE_SIZE = 50
@@ -37,7 +37,7 @@ export class BlackDuckEnhancedClient {
     const projectsWithName = await this.getProjectsByName(projectName)
     return asyncIteratorFirstOrUndefined<Project>(
       projectsWithName,
-      x => x.name === projectName
+      (x) => x.name === projectName
     )
   }
 
@@ -66,14 +66,8 @@ export class BlackDuckEnhancedClient {
     )
     return asyncIteratorFirstOrUndefined(
       versions,
-      x => x.versionName === versionName
+      (x) => x.versionName === versionName
     )
-  }
-
-  private async deleteResource(resource: MetaResource): Promise<void> {
-    await this.blackDuckClient.client.delete(resource._meta.href)
-
-    return Promise.resolve()
   }
 
   async generateReport(

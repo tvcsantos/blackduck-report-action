@@ -21,7 +21,7 @@ export async function retrySuccessWithExponentialBackoff<T>(
       cumulativeDelayMs += backoffDelayMs
 
       // Wait for the backoff delay
-      await new Promise(resolve => setTimeout(resolve, backoffDelayMs))
+      await new Promise((resolve) => setTimeout(resolve, backoffDelayMs))
     }
 
     result = await func()
