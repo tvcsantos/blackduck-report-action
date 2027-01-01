@@ -1,7 +1,7 @@
 {
   "name": "blackduck-report-action",
   "description": "GitHub Action to create a Black Duck report",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "author": "tvcsantos",
   "type": "module",
   "private": true,
