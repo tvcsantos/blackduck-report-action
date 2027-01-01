@@ -34,7 +34,7 @@ The Project Team looks forward to your contributions. 🙌🏾✨
 If you have a question about this project, how to use it, or just need
 clarification about something:
 
-- Open an Issue [here][issue-tracker].
+- Open an issue in the [issue tracker][issue-tracker].
 - Provide as much context as you can about what you're running into.
 - Provide project and platform versions, depending on what seems relevant. If
   not, please be ready to provide that information if maintainers ask for it.
@@ -52,7 +52,7 @@ Once it's filed:
 
 If you run into an error or bug with the project:
 
-- Open an Issue [here][issue-tracker].
+- Open an issue in the [issue tracker][issue-tracker].
 - Include _reproduction steps_ that someone else can follow to recreate the bug
   or error on their own.
 - Provide project and platform versions, depending on what seems relevant. If
@@ -79,7 +79,7 @@ Once it's filed:
 
 If the project doesn't do something you need or want it to do:
 
-- Open an Issue [here][issue-tracker].
+- Open an issue in the [issue tracker][issue-tracker].
 - Provide as much context as you can about what you're running into.
 - Please try and be clear about why existing features and alternatives would not
   work for you.
@@ -139,7 +139,7 @@ To contribute documentation:
 - Write clear, concise commit message(s) using [conventional commits
   format][conventional-commits]. Documentation commits should use
   `docs(<component>): <message>`.
-- Open a pull request with your changes [here][pull-requests].
+- Open a [pull request][pull-requests] with your changes.
 - If your PR is connected to an open issue, add a line in your PR's description
   that says `Fixes: #123`, where `#123` is the number of the issue you're
   fixing.
@@ -180,7 +180,7 @@ To contribute code:
 - Update the [Changelog](CHANGELOG.md) with the required changes.
 - Write clear, concise commit message(s) using
   [conventional commits format](https://www.conventionalcommits.org/).
-- Open a pull request with your changes [here][pull-requests].
+- Open a [pull request][pull-requests] with your changes.
 - If your PR is connected to an open issue, add a line in your PR's description
   that says `Fixes: #123`, where `#123` is the number of the issue you're
   fixing.
