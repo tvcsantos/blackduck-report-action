@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">Create Black Duck Report Action</title>
+  <desc id="desc">A stack of software packages flows into a finished report.</desc>
+  <rect width="1280" height="360" rx="20" fill="#0c1a2e"/>
+
+  <!-- Name -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="72" y="142" font-size="60" font-weight="700" letter-spacing="-1.5" fill="#f2f7ff">Create Black Duck</text>
+    <text x="72" y="212" font-size="60" font-weight="700" letter-spacing="-1.5" fill="#f2f7ff">Report Action</text>
+    <text x="74" y="264" font-size="27" fill="#a3bddb">Know what's inside every release.</text>
+  </g>
+
+  <!-- Packages -->
+  <g stroke="#0c1a2e" stroke-width="5" stroke-linejoin="round">
+    <rect x="684" y="212" width="76" height="76" rx="10" fill="#1f6feb"/>
+    <rect x="768" y="212" width="76" height="76" rx="10" fill="#388bfd"/>
+    <rect x="726" y="128" width="76" height="76" rx="10" fill="#79b8ff"/>
+  </g>
+  <g fill="#f2f7ff">
+    <rect x="712" y="215" width="20" height="26" rx="3"/>
+    <rect x="796" y="215" width="20" height="26" rx="3"/>
+    <rect x="754" y="131" width="20" height="26" rx="3"/>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M862 180h42M888 162l18 18-18 18" fill="none" stroke="#79b8ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Report -->
+  <rect x="936" y="48" width="272" height="264" rx="14" fill="#f7faff"/>
+  <rect x="964" y="78" width="150" height="16" rx="8" fill="#17304f"/>
+  <path d="M964 114H1180" stroke="#d3deec" stroke-width="2"/>
+  <g fill="none" stroke="#1f6feb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M966 144l6 6 11-12"/>
+    <path d="M966 184l6 6 11-12"/>
+    <path d="M966 224l6 6 11-12"/>
+    <path d="M966 264l6 6 11-12"/>
+  </g>
+  <g fill="#8fa9c7">
+    <rect x="1000" y="138" width="170" height="12" rx="6"/>
+    <rect x="1000" y="178" width="136" height="12" rx="6"/>
+    <rect x="1000" y="218" width="158" height="12" rx="6"/>
+    <rect x="1000" y="258" width="112" height="12" rx="6"/>
+  </g>
+</svg>

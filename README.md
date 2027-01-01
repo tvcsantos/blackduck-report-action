@@ -1,113 +1,191 @@
+<!-- markdownlint-disable MD013 MD033 MD041 -->
+
+![Create Black Duck Report Action banner: software packages turning into a finished report](docs/assets/banner.svg)
+
+<p align="center">
+  <a href="https://github.com/tvcsantos/blackduck-report-action/actions/workflows/ci.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/tvcsantos/blackduck-report-action/ci.yml?branch=main&amp;label=build"></a>
+  <a href="https://github.com/tvcsantos/blackduck-report-action/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/tvcsantos/blackduck-report-action"></a>
+  <a href="./LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/tvcsantos/blackduck-report-action"></a>
+</p>
+
+<!-- markdownlint-enable MD013 MD033 MD041 -->
+
 # Create Black Duck Report Action
 
-![Linter](https://github.com/tvcsantos/blackduck-report-action/actions/workflows/linter.yml/badge.svg)
-![CI](https://github.com/tvcsantos/blackduck-report-action/actions/workflows/ci.yml/badge.svg)
-![Check dist/](https://github.com/tvcsantos/blackduck-report-action/actions/workflows/check-dist.yml/badge.svg)
-![CodeQL](https://github.com/tvcsantos/blackduck-report-action/actions/workflows/codeql-analysis.yml/badge.svg)
-![Coverage](./badges/coverage.svg)
+Create Black Duck Report Action is a GitHub Action that turns a project you
+already track in Black Duck into a downloadable report of what's inside your
+software.
 
-## Overview
+## Motivation
 
-This action provides support for creating Black Duck reports. Currently, it
-supports the following types:
+Every release ships with more than the code you wrote. There are the libraries
+you chose, the libraries they depend on, and a license for each one. It's a long
+ingredients list, and most teams couldn't recite it.
 
-- Software Bill of Materials (SBOM)
-- License Reports
+Sooner or later, someone asks for it. A customer needs it before signing a
+contract. Legal wants to check the licenses before launch. A security team has
+to know whether you use the package in this morning's headlines. Black Duck
+already has the answer, but somebody still has to sign in, find the right
+version, request a report, wait for it and send the file along. Then they do it
+all again for the next release.
 
-Software Bill of Materials (SBOM) reports can be generated in the following
-formats:
+This action makes the report part of your workflow. Each time it runs, it asks
+Black Duck for the report, waits until it's ready and hands you the file. The
+answer is there before anyone asks the question.
 
-- SPDX v2.2
-- SPDX v2.3
-- CycloneDX v1.3
-- CycloneDX v1.4
+## Key features
 
-License reports can be generated in the following formats:
+- **Have the list ready before someone asks.** Create a report each time you tag
+  a release, so a customer's request for a software bill of materials (SBOM)
+  becomes a file you already have.
+- **Give legal what they need.** Produce a license report instead, and let your
+  legal team review the licenses in a release without needing a Black Duck
+  account.
+- **Match what the other side expects.** Choose SPDX or CycloneDX, two widely
+  used SBOM formats, when a customer or a scanning tool asks for one in
+  particular.
+- **Stick to your company's layout.** Name an SBOM template you've set up in
+  Black Duck, and every report follows it.
+- **Send the file wherever it's needed.** Later steps in your workflow know
+  where the report was saved, so they can attach it to a release or archive it
+  with your build.
 
-- JSON
-- TEXT
+## Quick start
 
-## Changelog
+Create an SBOM for a project and download it from GitHub. You'll need:
 
-All notable changes to this project are documented in
-[`CHANGELOG.md`](CHANGELOG.md).
+- A project in Black Duck with at least one scanned version. This action creates
+  reports but doesn't scan your code.
+- A Black Duck account that's allowed to create reports for that project.
+- A GitHub repository where you can change the settings, with runners that can
+  reach your Black Duck server. If the server is only available on your company
+  network, use a self-hosted runner.
 
-## Usage
+1. In Black Duck, open the user menu and select **My Access Tokens**, then
+   **Create New Token**. Choose read and write access, because the action
+   creates a report. Copy the token right away, since Black Duck shows it only
+   once.
+1. In your GitHub repository, open **Settings > Secrets and variables >
+   Actions**. On the **Secrets** tab, select **New repository secret**. Name it
+   `BLACKDUCK_API_TOKEN` and paste in the token.
+1. On the **Variables** tab, select **New repository variable**. Name it
+   `BLACKDUCK_URL` and enter the address of your Black Duck server without a
+   trailing slash, such as `https://blackduck.example.com`.
+1. On your default branch, create `.github/workflows/blackduck-report.yml` with
+   this content. Replace `my-project` and `1.0.0` with the project and version
+   names exactly as they appear in Black Duck.
 
-### Example
+   ```yaml
+   name: Black Duck report
 
-```yaml
-on:
-  push:
-    tags:
-      - '*'
+   on: workflow_dispatch
 
-jobs:
-  create-report:
-    name: Create Black Duck report
-    runs-on: ubuntu-latest
-    steps:
-      - name: Create Black Duck report
-        uses: tvcsantos/blackduck-report-action@v2
-        with:
-          blackduck-url: ${{ vars.BLACKDUCK_URL }}
-          blackduck-token: ${{ secrets.BLACKDUCK_API_TOKEN }}
+   permissions: {}
+
+   jobs:
+     report:
+       runs-on: ubuntu-latest
+       steps:
+         - name: Create report
+           id: report
+           uses: tvcsantos/blackduck-report-action@v3
+           with:
+             blackduck-url: ${{ vars.BLACKDUCK_URL }}
+             blackduck-token: ${{ secrets.BLACKDUCK_API_TOKEN }}
+             project-name: my-project
+             project-version: 1.0.0
+
+         - name: Upload report
+           uses: actions/upload-artifact@v7
+           with:
+             name: blackduck-report
+             path: ${{ steps.report.outputs.report-file-path }}
+   ```
+
+1. Open the **Actions** tab, select **Black Duck report** and then **Run
+   workflow**.
+
+When the run finishes, open it and look for `blackduck-report` under
+**Artifacts**. Download it to find your SBOM, in SPDX 2.3 format as JSON.
+
+From here, you can:
+
+- [Create a report for every release](./docs/configuration.md#create-a-report-for-every-release)
+- [Choose another report type or format](./docs/configuration.md#choose-a-report)
+- [Use your own SBOM template](./docs/configuration.md#use-an-sbom-template)
+- [Fix a run that didn't work](./docs/troubleshooting.md)
+
+## Inputs
+
+Set these under `with` in the workflow step that runs the action.
+
+| Input                  | Required | Default                    | Description                                                                                            |
+| ---------------------- | -------- | -------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `blackduck-url`        | Yes      | -                          | Address of your Black Duck server, without a trailing slash                                            |
+| `blackduck-token`      | Yes      | -                          | Black Duck API token. Store it as a secret                                                             |
+| `project-name`         | No       | `${{ github.repository }}` | Project name in Black Duck                                                                             |
+| `project-version`      | No       | `${{ github.ref_name }}`   | Version name in Black Duck                                                                             |
+| `report-type`          | No       | `SPDX_23`                  | `SPDX_22`, `SPDX_23`, `CYCLONEDX_13`, `CYCLONEDX_14` or `LICENSE`                                      |
+| `report-format`        | No       | `JSON`                     | `JSON` for any report. SPDX also supports `YAML`, `RDF` and `TAGVALUE`. `LICENSE` also supports `TEXT` |
+| `sbom-report-template` | No       | Black Duck's default       | Name of an SBOM template in Black Duck                                                                 |
+| `output-directory`     | No       | `./blackduck-report`       | Folder where the report is saved                                                                       |
+
+See the [configuration guide](./docs/configuration.md) for examples and details.
+
+## Outputs
+
+| Output             | Description             |
+| ------------------ | ----------------------- |
+| `report-file-path` | Path to the report file |
+
+## Development
+
+You'll need Git and Node.js 24 or later. The exact version used in CI is in
+`.node-version`.
+
+### Set up the project
+
+```sh
+git clone https://github.com/tvcsantos/blackduck-report-action.git
+cd blackduck-report-action
+npm ci
 ```
 
-In the example above we are using the action to create a Black Duck report for
-the current repository on push to any tag. First we checkout our code, then we
-run this action.
+### Test and build
 
-⚠️ Note that this action requires at least the following parameters to work:
+```sh
+npm run format:check
+npm run lint
+npm test
+npm run bundle
+```
 
-- `blackduck-url` - Black Duck instance URL.
-- `blackduck-token` - Authentication token for a user, to scan your project.
+Jest should report that every test suite passed. The last command formats the
+code and rebuilds `dist/index.js`, which is the file GitHub runs. Commit any
+changes in `dist/` along with your source changes, because CI checks that they
+match.
 
-⚠️ Note that `blackduck-token` should be kept as secret and not exposed in plain
-text in your action. Also, we can benefit from variables to avoid having
-`blackduck-url` in plain text and promote re-usability of the above workflow in
-our pipelines later.
+### Run locally
 
-In the example above `blackduck-token` is provided via the secret
-`BLACKDUCK_API_TOKEN`, that must be defined either in your project repository or
-shared at organization level. With respect to `blackduck-url` it is provided via
-the variable `BLACKDUCK_URL` that must be defined either in your repository
-variables or shared at organization level.
+The tests use a stand-in for Black Duck, so they don't need a server. To run the
+action against a real one, copy the sample settings and fill in your own in
+`.env`, which Git ignores.
 
-For more details on the values for these secrets and variables please check
-[Inputs](#inputs) section.
+```sh
+cp .env.example .env
+npm run local-action
+```
 
-### Inputs
+The output ends with the location of the report file. See the
+[maintainer guide](./docs/maintaining.md#publish-a-release) for how releases
+work.
 
-<!-- markdownlint-disable MD033 -->
+## Contributing
 
-| Input                  | Type   | Required | Default Value              | Description                                                                                                                                                                                                                                                                                       |
-| ---------------------- | ------ | -------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `blackduck-url`        | String | Yes      | -                          | Black Duck instance URL.                                                                                                                                                                                                                                                                          |
-| `blackduck-token`      | String | Yes      | -                          | Black Duck API token.                                                                                                                                                                                                                                                                             |
-| `output-directory`     | String | No       | `./blackduck-report`       | Path to the directory where the report will be saved.                                                                                                                                                                                                                                             |
-| `project-name`         | String | No       | `${{ github.repository }}` | Project name in Black Duck.                                                                                                                                                                                                                                                                       |
-| `project-version`      | String | No       | `${{ github.ref_name }}`   | Project version in Black Duck.                                                                                                                                                                                                                                                                    |
-| `report-format`        | String | No       | `JSON`                     | Report format depending on report-type. The following values are supported:<ul><li>`SPDX_22` report: `JSON`, `YAML`, `RDF` or `TAGVALUE`.</li><li>`SPDX_23` report: `JSON`, `YAML`, `RDF` or `TAGVALUE`.</li><li>`CYCLONEDX_13` report: `JSON`.</li><li>`CYCLONEDX_14` report: `JSON`.</li></ul>  |
-| `report-type`          | String | No       | `SPDX_23`                  | Report type. The following values are supported:<ul><li>`SPDX_22`. Generate a SBOM SPDX v2.2 report.</li><li>`SPDX_23`. Generate a SBOM SPDX v2.3 report.</li><li>`CYCLONEDX_13`. Generate a SBOM CycloneDX v1.3 report.</li><li>`CYCLONEDX_14`. Generate a SBOM CycloneDX v1.4 report.</li></ul> |
-| `sbom-report-template` | String | No       | -                          | Template name to be used for the SBOM report. This needs to match the name of the template in Black Duck. If not provided, the default template will be used.                                                                                                                                     |
-
-<!-- markdownlint-enable MD033 -->
-
-### Outputs
-
-<!-- markdownlint-disable MD033 -->
-
-| Output             | Type   | Description                        |
-| ------------------ | ------ | ---------------------------------- |
-| `report-file-path` | String | Path to the generated report file. |
-
-<!-- markdownlint-enable MD033 -->
+Thanks for helping improve Create Black Duck Report Action! Before you get
+started, take a look at our [contributing guide](./CONTRIBUTING.md) and
+[Code of Conduct](./CODE_OF_CONDUCT.md).
 
 ## License
 
-This project is released under [MIT License](LICENSE).
-
-## Contributions
-
-Contributions are welcome! See [Contributor's Guide](CONTRIBUTING.md).
+Create Black Duck Report Action is available under the [MIT License](./LICENSE).
