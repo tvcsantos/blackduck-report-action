@@ -30,8 +30,8 @@ inputs:
       Report format depending on report-type. The following values are supported:
       - SPDX_22 report: JSON, YAML, RDF or TAGVALUE.
       - SPDX_23 report: JSON, YAML, RDF or TAGVALUE.
-      - CYCLONE_DX_13 report: JSON.
-      - CYCLONE_DX_14 report: JSON.
+      - CYCLONEDX_13 report: JSON.
+      - CYCLONEDX_14 report: JSON.
       - LICENSE report: JSON or TEXT.
     default: 'JSON'
     required: false
@@ -40,8 +40,8 @@ inputs:
       Report type. The following values are supported:
       - SPDX_22. Generate a SBOM SPDX v2.2 report.
       - SPDX_23. Generate a SBOM SPDX v2.3 report.
-      - CYCLONE_DX_13. Generate a SBOM CycloneDX v1.3 report.
-      - CYCLONE_DX_14. Generate a SBOM CycloneDX v1.4 report.
+      - CYCLONEDX_13. Generate a SBOM CycloneDX v1.3 report.
+      - CYCLONEDX_14. Generate a SBOM CycloneDX v1.4 report.
       - LICENSE. Generate a license report.
     default: 'SPDX_23'
     required: false
